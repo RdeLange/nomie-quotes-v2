@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { startSnapshots } from './snapshot';
   import { onMount } from 'svelte';
   import { cleanQuotes, defaultLists, KICK_STARTER, KIND_NAMES, COLOURS, listProblem, newList, normaliseLists, quoteOfDay, quotesOf, reflectionNote, type Quote, type QuoteList } from './quotes';
   import { paletteFrom, glassFrom, tintTextFrom, dangerTextFrom, type Palette, type Glass } from './palette';
@@ -152,6 +153,7 @@
       addToMoreMenu: true,
       addToWidgets: true,
     });
+    startSnapshots(plugin);
     onPrefsChange(plugin, () => applyNomieValues());
     plugin.onRegistered(async () => {
       applyNomieValues();
