@@ -180,10 +180,6 @@
 <div class="card" class:widget={view === 'widget'} style="--page: {palette.page}; --card: {palette.card}; --card-inner: {palette.cardInner}; --text: {palette.text}; --muted: {palette.textSecondary}; --line: {palette.separator}; --fill: {palette.fill}; --tint: {palette.tint}; --on-tint: {palette.onTint}; --tint-soft: {palette.tintSoft}; --danger: {dangerText}; --tint-text: {tintText}; --glass-fill: {glass.fill}; --glass-edge: {glass.edge}; --glass-blur: {glass.blur}; --glass-shadow: {glass.shadow}; --scale: {scale};">
   {#if view === 'widget'}
     <div class="balloon">
-      <div class="head">
-        <span>{widgetList?.emoji ?? '💬'}</span>
-        <span class="title">{widgetList?.name ?? t('title')}</span>
-      </div>
       {#if status === 'missing'}
         <p class="muted">{t('goneWidget')}</p>
       {:else if !quote}
